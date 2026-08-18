@@ -508,23 +508,40 @@
       font-size: 26px;
       line-height: 1.2;
       margin-bottom: 24px;
+      min-height: 62px;
     }
-    .price-amount {
-      font-family: var(--font-serif);
-      font-size: 52px;
-      line-height: 1;
-      color: var(--text);
-      margin-bottom: 4px;
+    .price-amounts {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 8px;
     }
-    .price-amount sup {
-      font-size: 22px;
-      vertical-align: top;
-      margin-top: 10px;
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .price-cur {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       color: var(--gold);
+      min-width: 36px;
+    }
+    .price-num {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      line-height: 1.05;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .price-currency {
       font-size: 13px;
+      line-height: 1.5;
       color: var(--text-muted);
+      min-height: 39px;
       margin-bottom: 32px;
     }
     .price-divider {
@@ -992,6 +1009,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 60px; }
       .hero-visual { display: none; }
       .pricing-grid { grid-template-columns: 1fr; }
+      .price-title, .price-currency { min-height: 0; }
       .quiz-inner { grid-template-columns: 1fr; }
       .quiz-visual { display: none; }
       .values-grid { grid-template-columns: 1fr; }
@@ -1358,16 +1376,18 @@
         <div class="price-card">
           <div class="price-type">Разовая сессия</div>
           <h3 class="price-title">Разовая консультация</h3>
-          <div class="price-amount"><sup>BYN</sup>150</div>
-          <div class="price-currency">первые 10 клиентов · далее 200 BYN</div>
+          <div class="price-amounts">
+            <div class="price-row"><span class="price-cur">BYN</span><span class="price-num">100</span></div>
+            <div class="price-row"><span class="price-cur">RUB</span><span class="price-num">2&nbsp;800</span></div>
+          </div>
+          <div class="price-currency">1 час индивидуально, онлайн</div>
           <div class="price-divider"></div>
           <p style="font-size:13px;line-height:1.7;color:var(--text-muted);margin-bottom:24px;">
             Глубокий разбор текущего затыка (в деньгах, карьере или отношениях) через призму юнгианских архетипов и проективных методов (Таро/МАК). Быстро подсветим вашу Тень и слепые зоны, которые блокируют развитие.
           </p>
           <ul class="price-features">
-            <li>Тест результата</li>
-            <li>Простые запросы</li>
-            <li>1 час 1:1</li>
+            <li>Для точечных, конкретных запросов</li>
+            <li>Возможность попробовать метод в деле</li>
           </ul>
           <a href="#booking" class="price-btn">Записаться</a>
         </div>
@@ -1375,14 +1395,18 @@
         <!-- Базовый пакет -->
         <div class="price-card">
           <div class="price-type">Базовый пакет</div>
-          <h3 class="price-title">4 консультации</h3>
-          <div class="price-amount"><sup>BYN</sup>720</div>
-          <div class="price-currency">4 сессии · 180 BYN/сессия</div>
+          <h3 class="price-title">4 сессии</h3>
+          <div class="price-amounts">
+            <div class="price-row"><span class="price-cur">BYN</span><span class="price-num">380</span></div>
+            <div class="price-row"><span class="price-cur">RUB</span><span class="price-num">11&nbsp;000</span></div>
+          </div>
+          <div class="price-currency">95 BYN / 2&nbsp;750 RUB за сессию</div>
           <div class="price-divider"></div>
           <ul class="price-features">
-            <li>1 сессия в неделю (1 месяц)</li>
+            <li>1 сессия в неделю, 1 месяц</li>
+            <li>Квиз «Суперсила» в подарок</li>
             <li>Скидка 5%</li>
-            <li>Базовый результат</li>
+            <li>Направим энергию базовых теневых зон, которые блокируют развитие</li>
           </ul>
           <a href="#booking" class="price-btn">Записаться</a>
         </div>
@@ -1390,14 +1414,18 @@
         <!-- Продвинутый -->
         <div class="price-card">
           <div class="price-type">Продвинутый</div>
-          <h3 class="price-title">8 консультаций</h3>
-          <div class="price-amount"><sup>BYN</sup>1280</div>
-          <div class="price-currency">8 сессий · 160 BYN/сессия</div>
+          <h3 class="price-title">8 сессий</h3>
+          <div class="price-amounts">
+            <div class="price-row"><span class="price-cur">BYN</span><span class="price-num">680</span></div>
+            <div class="price-row"><span class="price-cur">RUB</span><span class="price-num">19&nbsp;000</span></div>
+          </div>
+          <div class="price-currency">85 BYN / 2&nbsp;375 RUB за сессию</div>
           <div class="price-divider"></div>
           <ul class="price-features">
-            <li>Основной продукт!</li>
+            <li>1 сессия в неделю, 2 месяца</li>
+            <li>Квиз «Суперсила» в подарок</li>
             <li>Пошаговая дорожная карта: рост дохода, масштабирование дела и внутренний баланс</li>
-            <li>Скидка 15% (2 месяца)</li>
+            <li>Скидка 15%</li>
           </ul>
           <a href="#booking" class="price-btn">Записаться</a>
         </div>
@@ -1407,14 +1435,16 @@
           <div class="featured-badge">Premium</div>
           <div class="price-type">Премиум</div>
           <h3 class="price-title">8 сессий + бонусы</h3>
-          <div class="price-amount"><sup>BYN</sup>2500</div>
-          <div class="price-currency">максимальный результат</div>
+          <div class="price-amounts">
+            <div class="price-row"><span class="price-cur">BYN</span><span class="price-num">700</span></div>
+            <div class="price-row"><span class="price-cur">RUB</span><span class="price-num">19&nbsp;600</span></div>
+          </div>
+          <div class="price-currency">87,5 BYN / 2&nbsp;450 RUB за сессию</div>
           <div class="price-divider"></div>
           <ul class="price-features">
-            <li>Квиз суперсилы</li>
-            <li>Поддержка: чат-сопровождение в мессенджерах для оперативного разбора состояний и корректировки действий (Пн–Пт, в рабочее время). Вы управляете процессом, я держу фокус и структуру</li>
-            <li>Мой путь + инструменты</li>
-            <li>Элитный результат!</li>
+            <li>1 сессия в неделю, 2 месяца</li>
+            <li>Чат-сопровождение в мессенджерах (Пн–Пт, в рабочее время): оперативный разбор состояний и корректировка действий</li>
+            <li>Мой путь и инструменты: видео-курс по волновому анализу Р. Н. Эллиотта, видео-курс по съёмке и монтажу экспертного уровня</li>
           </ul>
           <a href="#booking" class="price-btn">Записаться</a>
         </div>
